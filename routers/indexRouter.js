@@ -17,4 +17,4 @@ const messages = [
 
 
 
-export {indexRouter};
+export {indexRouter, messages};

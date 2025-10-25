@@ -1,0 +1,20 @@
+<!-- index.ejs -->
+<html>
+  <head>
+    <title><%= title %></title>
+  </head>
+  <body>
+    <h1><%= title %></h1>
+    
+    <div class="messages">
+      <% messages.forEach((message) => { %>
+        <div class="message">
+          <p><strong><%= message.user %>:</strong> <%= message.text %></p>
+          <p class="date"><%= message.added.toLocaleDateString() %> at <%= message.added.toLocaleTimeString() %></p>
+        </div>
+      <% }); %>
+    </div>
+    
+    <a href="/new">Add a new message</a>
+  </body>
+</html>

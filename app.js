@@ -1,5 +1,5 @@
 import express from 'express';
-import { indexRouter } from './routers/indexRouter.js';
+import { indexRouter, messages } from './routers/indexRouter.js';
 import { newMessRouter } from './routers/newMessRouter.js';
 
 import path from "path";
@@ -18,7 +18,10 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
 // the "/" route for index and "/new" as new message
-app.use("/",indexRouter)
+app.get("/",(req,res)=>{
+    res.render("index", { title: "Mini Messageboard", messages: messages})
+})
+
 app.use("new",newMessRouter)
 
 
