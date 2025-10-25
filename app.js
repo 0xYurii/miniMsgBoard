@@ -22,7 +22,7 @@ app.get("/",(req,res)=>{
     res.render("index", { title: "Mini Messageboard", messages: messages})
 })
 
-app.use("new",newMessRouter)
+app.use("/new",newMessRouter)
 
 
 
