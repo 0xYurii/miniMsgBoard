@@ -17,6 +17,9 @@ const app=express()
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 
+// middleware to parse form data
+app.use(express.urlencoded({ extended: true }));
+
 // the "/" route for index and "/new" as new message
 app.get("/",(req,res)=>{
     res.render("index", { title: "Mini Messageboard", messages: messages})
